@@ -1,17 +1,17 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import *
-# (my verdict, AI verdict) for the 20 applicants in TestSet.csv, in file order. 0 shortlist, 1 maybe, 2 reject
-V = [(1,0),(0,0),(2,2),(1,0),(0,2),(2,2),(0,0),(2,0),(2,0),(1,1),(2,2),(0,0),(2,0),(2,2),(2,2),(1,0),(2,2),(2,1),(0,0),(2,2)]
-N = 20; B = .6; DX, DY = 4.7, 3.2; rs = np.random.RandomState(2); cnt = {}; end = []
+# (my verdict, AI verdict) per applicant, read from TestSet.csv by sync.py. 0 shortlist, 1 maybe, 2 reject
+import json; V = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'screening.json')))['verdicts']
+N = len(V); B = .6; DX, DY = 4.7, 3.2; rs = np.random.RandomState(2); cnt = {}; end = []
 for me, ai in V:
     k = cnt.get((me, ai), 0); cnt[(me, ai)] = k+1
     end.append(((ai-1)*DX+1.9+((k % 2)-.5)*1.32, (1-me)*DY+(.5-(k//2) % 2)*1.32, .32+B+(k//4)*1.23))
-end = np.array(end); hit = np.array([a == b for a, b in V]); assert hit.sum() == 12
-T, FPS = 6.4, 14; NF = int(T*FPS); t0 = .25+np.arange(N)*.13; spin = rs.uniform(-1, 1, N); tilt = rs.choice([-1, 1], N)*rs.uniform(.25, .5, N)
+end = np.array(end); hit = np.array([a == b for a, b in V])
+T, FPS = 6.4, 14; NF = int(T*FPS); t0 = .25+np.arange(N)*2.6/N; spin = rs.uniform(-1, 1, N); tilt = rs.choice([-1, 1], N)*rs.uniform(.25, .5, N)
 def frame(t, sc):
     s = t*T; f = np.clip((s-t0)/.5, 0, 1); z = 9.5*(1-f**2); b = np.clip((s-t0-.5)/.28, 0, 1); z = z+.35*np.sin(np.pi*b)*(1-b)
     k = ease((s-3.35)/.4)-ease((s-5.5)/.5); hop = np.sin(np.pi*np.clip((s-3.35-np.where(hit, .0, .25))/.5, 0, 1))
-    z = z+hop*np.where(hit, .9, .0); out = ease((s-5.45-np.arange(N)[::-1]*.018)/.55); z = z+out*11
+    z = z+hop*np.where(hit, .9, .0); out = ease((s-5.45-np.arange(N)[::-1]*.36/N)/.55); z = z+out*11
     p = end.copy(); p[:, 2] += z; col = lin('#9AA2C8')*(1-k)+np.where(hit[:, None], lin('green'), lin('rani'))*k
     vis = np.where((f <= 0) | (out >= 1), .001, 1)
     sc['b'].set(p, B*vis[:, None]*np.ones((1, 3)), col, rot=rotz((1-f)*spin*2+np.where(hit, 0, tilt)*k))

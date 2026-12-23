@@ -1,9 +1,10 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import *
-# concurrentPaymentsNeverOverdraw: 10,000 paise, 100 threads x 150 paise -> 66 \u00d7 201, 34 x 422, 100 paise left
-N, OK = 100, 10000//150; assert OK == 66
+# numbers of the test concurrentPaymentsNeverOverdraw, read from the repo by sync.py
+import json; Q = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'payledger.json')))
+N, TOP, EACH = Q['requests'], Q['topup'], Q['amount']; OK = min(N, TOP//EACH)
 S, B, Z = .92, .37, .22; rs = np.random.RandomState(4)
-sta = np.array([(-12.9+(i % 10)*S, 4.75-(i//10)*S, Z+B) for i in range(N)]); late = rs.permutation(76)[:34]; order = np.r_[rs.permutation(np.setdiff1d(np.arange(N), late)), late]; rank = np.argsort(order)
+sta = np.array([(-12.9+(i % 10)*S, 4.75-(i//10)*S, Z+B) for i in range(N)]); late = rs.permutation(76)[:N-OK]; order = np.r_[rs.permutation(np.setdiff1d(np.arange(N), late)), late]; rank = np.argsort(order)
 end = np.zeros((N, 3))
 for i in range(N):
     r = rank[i]
@@ -21,7 +22,7 @@ def frame(t, sc):
     p = p*(1-back_)[:, None]+sta*back_[:, None]; p[:, 2] += arc*2.2
     k = ease(u2*2.2)*(1-back_); col = lin('#8A92B8')*(1-k)[:, None]+np.where(acc[:, None], lin('green'), lin('rani'))*k[:, None]
     sc['b'].set(p, np.full((1, 3), B), col, rot=roty((ease(u1)*np.pi+ease(u2)*np.pi*np.where(acc, 1, -2))*(1-back_)))
-    paid = np.clip((s-t0-D1)/.08, 0, 1)[acc].sum(); fill = ease((s-7.15)/.8); bal = (10000-150*paid)*(1-fill)+10000*fill; h = 7.9*bal/10000
+    paid = np.clip((s-t0-D1)/.08, 0, 1)[acc].sum(); fill = ease((s-7.15)/.8); bal = (TOP-EACH*paid)*(1-fill)+TOP*fill; h = 7.9*bal/TOP
     shut = ease((s-(t0[acc].max()+D1+.05))/.12)*(1-fill); door = 1.45*shut
     G = [((0, 1.4-1.0, 1.35), (.28, .28, 1.15)), ((0, 1.4+1.0, 1.35), (.28, .28, 1.15)), ((0, 1.4, 2.65), (.34, 1.35, .3)), ((0, 1.4, 2.35-door*.52), (.12, .72, max(.05, door/2))), ((5.1+h/2, -3.6, Z+.42), (h/2+.02, .42, .42))]
     c = np.array([lin('#C9CEEA')]*3+[lin('rani')]+[lin('marigold')])
@@ -29,7 +30,7 @@ def frame(t, sc):
     a = 2*math.pi*t; aim(sc['cam'], (0, -1.0, .95), 47, -4+6*math.sin(a), 38+2*math.cos(a), lens=54)
 def build():
     s, cam = setup(*envsize(1200, 500)); studio(1.1); b = Blocks(N, block_mat(), bevel=.06); g = Blocks(5, block_mat(name='gate'), bevel=.08, name='gate'); tray(0, .1, 27.6, 11.6, Z)
-    for w, x, c in (('100 REQUESTS', -8.8, '#717AB4'), ('34 \u00d7 422', .4, 'rani'), ('66 \u00d7 201', 9.4, 'green')):
+    for w, x, c in ((f'{N} REQUESTS', -8.8, '#717AB4'), (f'{N-OK} \u00d7 422', .4, 'rani'), (f'{OK} \u00d7 201', 9.4, 'green')):
         text(w, .86, (x, -6.55, 0), flat_mat(c, .4, .15), FONT, rot=(math.radians(50), 0, 0), depth=.12, valign='BOTTOM_BASELINE')
     text('BALANCE', .56, (5.1, -4.75, Z), flat_mat('marigold', .5, .1), FONT, depth=.03, align='LEFT')
     return dict(cam=cam, b=b, g=g)

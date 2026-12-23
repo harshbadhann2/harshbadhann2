@@ -1,0 +1,79 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "23 1 * * *"    # every day, 06:53 in India
+  workflow_dispatch:         # "Run workflow" refreshes everything now, the 3D name included
+  push:
+    branches: [main]
+    paths: ["studio/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Read LeetCode, GitHub and the project repos
+        id: sync
+        run: python studio/sync.py
+      - name: Run the review model again if it changed
+        if: steps.sync.outputs.reviews == 'true'
+        continue-on-error: true
+        env:
+          SOURCE: ${{ steps.sync.outputs.source }}
+        run: |
+          git clone -q --depth 1 https://github.com/harshbadhann2/FAKE-REVIEW-DETECTION-SYSTEM /tmp/reviews
+          python -m venv /tmp/ml && /tmp/ml/bin/pip install -q scikit-learn pandas joblib
+          /tmp/ml/bin/python studio/scenes/data/project_reviews.py /tmp/reviews "$SOURCE"
+          python studio/sync.py words
+      - name: Save data and text
+        run: |
+          git add README.md assets data studio
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh profile data"
+          git pull --rebase --autostash
+          git push
+      - uses: actions/checkout@v4
+        with:
+          ref: media
+          path: media
+      - name: See which scenes changed
+        id: plan
+        run: |
+          S=$(python studio/sync.py plan media)
+          echo "To render: ${S:-nothing}"
+          echo "scenes=$S" >> "$GITHUB_OUTPUT"
+      - name: Render them in Blender
+        if: steps.plan.outputs.scenes != ''
+        env:
+          SCENES: ${{ steps.plan.outputs.scenes }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libsm6 libice6 libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 > /dev/null
+          pip install -q bpy==5.3.1 opencv-python-headless pillow
+          studio/scenes/render.sh "$PWD/media" $SCENES
+          python studio/sync.py mark media $SCENES
+      - name: Publish the new renders
+        if: steps.plan.outputs.scenes != ''
+        working-directory: media
+        run: |
+          git checkout -q --orphan fresh       # one commit only, so old videos never pile up
+          git add -A
+          git commit -qm "Rendered scenes"
+          git push -f origin fresh:media

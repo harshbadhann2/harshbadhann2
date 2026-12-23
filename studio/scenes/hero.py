@@ -12,7 +12,8 @@ def word(w, F):
     rows = ['0'.join(F[c][r] for c in w) for r in range(7)]
     return np.array([[int(x) for x in r] for r in rows])
 W1, W2 = word('HARSH', F5), word('BADHAN', F4); assert W1.shape == W2.shape == (7, 29)
-end = D.date(2026, 12, 26); start = end-D.timedelta(days=58*7-1); today = D.date(2026, 12, 23)
+today = D.date.fromisoformat(A['snapshot']); end = today+D.timedelta(days=(5-today.weekday()) % 7); start = end-D.timedelta(days=58*7-1)
+day = lambda d: f'{d.day} {d:%b %Y}'.upper()
 pos, act, src, let, ph = [], [], [], [], []
 P = 1.08
 for band, W in enumerate((W1, W2)):
@@ -45,6 +46,6 @@ def build():
     b = Blocks(N, block_mat(), bevel=.075); tray(0, -.55, 29*P+.9, 16.4*P+1.1)
     ink = flat_mat('#AEB6E8', .5, .12)
     text('ONE BLOCK = ONE DAY', .52, (-14.5*P, -9.32, .2), ink, FONT, depth=.03, align='LEFT')
-    text('16 NOV 2025 - 23 DEC 2026', .52, (14.5*P, -9.32, .2), ink, FONT, depth=.03, align='RIGHT')
+    text(f'{day(start)} - {day(today)}', .52, (14.5*P, -9.32, .2), ink, FONT, depth=.03, align='RIGHT')
     return dict(cam=cam, b=b)
 if __name__ == '__main__': run(frame, build, NF)
