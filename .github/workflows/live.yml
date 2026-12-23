@@ -1,0 +1,30 @@
+name: Redraw LeetCode chart
+
+on:
+  schedule:
+    - cron: "23 1 * * *"   # every day, 06:53 in India
+  workflow_dispatch:        # or press "Run workflow"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-chart
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read LeetCode and draw the chart
+        run: python3 studio/live.py
+      - name: Save it if anything changed
+        run: |
+          git add README.md assets/leetcode-dark.svg assets/leetcode-light.svg data/leetcode.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw LeetCode chart"
+          git pull --rebase --autostash
+          git push

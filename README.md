@@ -1,155 +1,95 @@
-<div align="center">
+<a href="https://portfoliobadhann.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/hero-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/hero-light.webp" width="100%" alt="HARSH BADHAN spelled in 3D blocks. The blocks then rearrange into a skyline of 406 days of LeetCode submissions and GitHub contributions."></picture></a>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,100:0F2027&height=200&section=header&text=Harsh%20Badhan&fontSize=65&fontColor=ffffff&fontAlignY=34&desc=Full-Stack%20Developer%20%C2%B7%20AI%2FML%20Enthusiast&descAlignY=54&descSize=18&animation=fadeIn" width="100%" />
+**Each block above is one day of my last 58 weeks.** When my name falls apart, the taller blocks are the busier days: amber for LeetCode, green for GitHub. A week has seven days and a pixel letter has seven rows, so the same blocks can do both.
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1200&color=00D9FF&center=true&vCenter=true&width=650&lines=Building+AI-powered+applications;Designing+full-stack+systems+end+to+end;Solving+problems%2C+one+algorithm+at+a+time" alt="Typing SVG" />
+I'm Harsh, a Computer Science student at Thapar Institute, Patiala. I build full-stack products and the machine learning behind them, then measure whether they work. The four scenes below run on each project's own results.
 
-<br/>
+<a href="https://www.linkedin.com/in/harshbadhann"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/deck-1-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/deck-1-light.webp" width="25%" alt="LinkedIn"></picture></a><a href="https://leetcode.com/u/harshbadhann/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/deck-2-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/deck-2-light.webp" width="25%" alt="LeetCode"></picture></a><a href="https://portfoliobadhann.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/deck-3-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/deck-3-light.webp" width="25%" alt="Portfolio"></picture></a><a href="mailto:hbadhan050@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/deck-4-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/deck-4-light.webp" width="25%" alt="Email"></picture></a>
 
-<a href="https://portfolio-badhann.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-00D9FF?style=for-the-badge&logo=google-chrome&logoColor=black" alt="Portfolio"/></a>
-<a href="https://www.linkedin.com/in/harsh-badhan-1534452b8/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="https://codolio.com/profile/harshbadhann"><img src="https://img.shields.io/badge/Codolio-FF6B6B?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codolio"/></a>
-<a href="mailto:your.email@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+<br>
 
-</div>
+## coDF
 
-<br/>
+<a href="https://codf-bice.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/codf-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/codf-light.webp" width="100%" alt="Blocks of code fly off one page and land as a PDF, then as a Word file, then as Markdown."></picture></a>
 
-## About Me
+**Paste code, get a clean PDF. Turn that PDF into Word, and the Word file into Markdown.** coDF highlights 190+ languages, reads text out of screenshots, and squeezes a photo into the "between 20 KB and 50 KB" that admission forms ask for. Heavy jobs wait in line, so the whole thing stays up on a 512 MB server.
 
-<img align="right" src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" width="340" alt="Developer illustration"/>
+`React` `Vite` `Node.js` `Express` `LibreOffice` `Docker`
 
-I'm a Computer Science student who enjoys the space where **machine learning meets production software** — taking a model out of a notebook and putting it behind a real interface that real people use.
+**[Open the live app](https://codf-bice.vercel.app)** · [First version's code](https://github.com/harshbadhann2/coDF-by-BADHAN-)
 
-`Currently` &nbsp;Building AI-powered applications and full-stack products
+<br>
 
-`Learning` &nbsp;&nbsp;System Design, Advanced DSA, and Cloud
+## Fake Review Detection System
 
-`Open to` &nbsp;&nbsp;&nbsp;Collaborating on AI/ML and Web Development projects
+<a href="https://github.com/harshbadhann2/FAKE-REVIEW-DETECTION-SYSTEM"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/reviews-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/reviews-light.webp" width="100%" alt="300 real product reviews as blocks, pulled apart by the model into generated and genuine, with a decision boundary between them."></picture></a>
 
-`Ask me` &nbsp;&nbsp;&nbsp;&nbsp;About Python, Machine Learning, React, or DSA
+**Tells real Amazon reviews from computer-generated ones with 89.9% accuracy, on 8,087 reviews it had never seen.** The 300 blocks are real reviews from that test set, placed by the model's own score. A block on the wrong side of the fence is a real mistake. SHAP then shows which words tipped each decision.
 
-<br clear="right"/>
+`Python` `scikit-learn` `SHAP` `Flask` `React`
 
----
+**[See the code](https://github.com/harshbadhann2/FAKE-REVIEW-DETECTION-SYSTEM)**
 
-## Tech Stack
+<br>
 
-<div align="center">
+## LLM Screening AI Workflow
 
-**Languages**
+<a href="https://github.com/harshbadhann2/ai-screening-workflow"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/screening-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/screening-light.webp" width="100%" alt="20 applicants drop into a 3 by 3 grid that compares my verdict with the AI verdict. 12 turn green for agreement and 8 turn pink."></picture></a>
 
-<img src="https://skillicons.dev/icons?i=py,js,cpp,java,c,mysql,html,css&theme=dark" alt="Languages"/>
+**A Google Form comes in, Gemini scores it against a rubric, and the verdict lands in the Sheet and my inbox.** I judged 20 test applicants by hand, then let the AI try. We agreed on 12, the green blocks. Rejecting everyone would have matched me on 11, so I published that number too. The next version scores role fit.
 
-**Frontend**
+`Gemini API` `Apps Script` `Google Sheets` `Prompt design`
 
-<img src="https://skillicons.dev/icons?i=react,tailwind,bootstrap,vite&theme=dark" alt="Frontend"/>
+**[See the code and the full results](https://github.com/harshbadhann2/ai-screening-workflow)**
 
-**Backend & Databases**
+<br>
 
-<img src="https://skillicons.dev/icons?i=nodejs,express,flask,django,mongodb,postgres&theme=dark" alt="Backend"/>
+## PayLedger
 
-**AI / ML & Data**
+<a href="https://github.com/harshbadhann2/payledger"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/payledger-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/payledger-light.webp" width="100%" alt="100 payment requests rush one gate. 66 pass and turn green, 34 are refused and turn pink, and the wallet balance drains to 100 paise."></picture></a>
 
-<img src="https://skillicons.dev/icons?i=tensorflow,opencv,anaconda&theme=dark" alt="AI ML"/>
+**A payments API that stays correct when 100 requests hit the same wallet at once.** The wallet holds 10,000 paise and every request wants 150. Exactly 66 go through, 34 are refused, and 100 paise are left, on every run. PostgreSQL row locks set the order, and the balance is always added up from a double-entry ledger, never stored.
 
-<img src="https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white" alt="Keras"/>
-<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white" alt="scikit-learn"/>
-<img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas"/>
-<img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy"/>
-<img src="https://img.shields.io/badge/NLTK-154F5B?style=flat-square&logo=python&logoColor=white" alt="NLTK"/>
+`Java 17` `Spring Boot` `PostgreSQL` `Flyway` `Testcontainers`
 
-**Tools & Platforms**
+**[See the code and its 42 integration tests](https://github.com/harshbadhann2/payledger)**
 
-<img src="https://skillicons.dev/icons?i=git,github,vscode,postman,vercel,linux&theme=dark" alt="Tools"/>
+<br>
 
-</div>
+## LeetCode
 
----
+<a href="https://leetcode.com/u/harshbadhann/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/leetcode-dark.svg"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/leetcode-light.svg" width="100%" alt="LeetCode problems solved by topic as 3D towers, with difficulty split, longest streak and active days."></picture></a>
 
-## Featured Projects
+My count so far: <!--live-->**263** solved (116 easy, 137 medium, 10 hard) · longest streak **94 days** · 205 active days · checked daily, last change 2026-12-23<!--/live-->
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<br>
 
-### Fake Review Detection System
+## The tools I build with
 
-An ML pipeline that flags fraudulent product reviews using NLP feature extraction and sentiment signals, served through a web dashboard.
+<a href="https://github.com/harshbadhann2?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/keys-dark.webp"><img src="https://raw.githubusercontent.com/harshbadhann2/harshbadhann2/main/assets/keys-light.webp" width="100%" alt="A 3D keyboard. Python, Java, JavaScript, TypeScript, SQL, HTML, CSS, React, Next.js, Tailwind, Vite, Node.js, Express, Spring Boot, FastAPI, Flask, PostgreSQL, Flyway, scikit-learn, SHAP, pandas, OpenCV, NLTK, Gemini, Docker, C++, Testcontainers and Git."></picture></a>
 
-`Python` `TensorFlow` `NLTK` `Flask` `MongoDB`
+Every key is used in at least one of my public repos. The space bar is C++, because that is what I solve LeetCode in.
 
-<a href="https://github.com/harshbadhann2"><img src="https://img.shields.io/badge/View_Repo-00D9FF?style=for-the-badge&logo=github&logoColor=black"/></a>
+<br>
 
-</td>
-<td width="50%" valign="top">
+## More to explore
 
-### Face Recognition Attendance
+- **[Zoom Clone](https://github.com/harshbadhann2/Zoom-Clone):** video meetings with WebRTC, chat and scheduling, on Next.js and FastAPI. [Try the live demo](https://harsh-zoom-clone.vercel.app)
+- **[Superstore Sales Analysis](https://github.com/harshbadhann2/superstore-sales-analysis):** 9,994 order lines in PostgreSQL, tracing lost profit to heavy discounts, plus a sales forecast
+- **[Face Recognition Attendance](https://github.com/harshbadhann2/FACE-RECOGNIZATION-ATTENDANCE-SYSTEM):** marks attendance from a live camera with OpenCV
 
-Automated attendance tracking that identifies faces from a live camera feed and logs entries without manual input.
+<details>
+<summary><b>How this page is made</b></summary>
+<br>
 
-`Python` `OpenCV` `face_recognition` `Pandas` `Tkinter`
+There are no templates or third-party widgets here. Every scene is a Python script that moves one mesh of rounded blocks and renders it in Blender. The LeetCode chart is a 3D projection written straight into SVG, and a GitHub Action redraws it every day.
 
-<a href="https://github.com/harshbadhann2"><img src="https://img.shields.io/badge/View_Repo-00D9FF?style=for-the-badge&logo=github&logoColor=black"/></a>
+The scripts and the data are in [`studio`](https://github.com/harshbadhann2/harshbadhann2/tree/main/studio).
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+</details>
 
-### Housing Society Management
+<br>
 
-A management system covering residents, billing, and complaints, built on a normalized relational schema with role-based access.
+**Building something in AI, payments or developer tools? I'd like to hear about it.**
 
-`MySQL` `PHP` `HTML` `CSS` `JavaScript`
-
-<a href="https://github.com/harshbadhann2"><img src="https://img.shields.io/badge/View_Repo-00D9FF?style=for-the-badge&logo=github&logoColor=black"/></a>
-
-</td>
-<td width="50%" valign="top">
-
-### Grocery Home — E-Commerce UI
-
-A responsive storefront for online grocery shopping, focused on clean component structure and fast load times.
-
-`React` `JavaScript` `Bootstrap` `CSS3`
-
-<a href="https://github.com/harshbadhann2"><img src="https://img.shields.io/badge/View_Repo-00D9FF?style=for-the-badge&logo=github&logoColor=black"/></a>
-
-</td>
-</tr>
-</table>
-
----
-
-## Currently
-
-<div align="center">
-
-| Learning | Building | Sharpening |
-|:---|:---|:---|
-| Advanced ML algorithms | Real-time AI applications | Data Structures & Algorithms |
-| System design fundamentals | Scalable backend services | Competitive programming |
-| Cloud & deployment | Open source contributions | Design patterns |
-
-</div>
-
----
-
-<div align="center">
-
-## Let's Build Something
-
-I'm always up for interesting collaborations — **AI/ML**, **web development**, **open source**, or just learning together.
-
-<a href="https://www.linkedin.com/in/harsh-badhan-1534452b8/"><img src="https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-<a href="mailto:your.email@gmail.com"><img src="https://img.shields.io/badge/Send_an_Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-<a href="https://portfolio-badhann.vercel.app/"><img src="https://img.shields.io/badge/See_My_Work-00D9FF?style=for-the-badge&logo=google-chrome&logoColor=black"/></a>
-
-<br/><br/>
-
-<i>Thanks for stopping by — if something here is useful to you, a star means a lot.</i>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,100:00D9FF&height=120&section=footer" width="100%"/>
-
-</div>
+[LinkedIn](https://www.linkedin.com/in/harshbadhann) · [LeetCode](https://leetcode.com/u/harshbadhann/) · [Portfolio](https://portfoliobadhann.vercel.app/) · [hbadhan050@gmail.com](mailto:hbadhan050@gmail.com)
