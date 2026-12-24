@@ -16,7 +16,7 @@ I'm Harsh, a Computer Science student at Thapar Institute, Patiala. I build full
 
 `React` `Vite` `Node.js` `Express` `LibreOffice` `Docker`
 
-**[Open the live app](https://codf-bice.vercel.app)** · <!--codf-->[First version's code](https://github.com/harshbadhann2/coDF-by-BADHAN-)<!--/codf-->
+**[Open the live app](https://codf-bice.vercel.app)** · <!--codf-->[See the code](https://github.com/harshbadhann2/codf)<!--/codf-->
 
 <br>
 
