@@ -3,7 +3,7 @@ name: Refresh profile
 on:
   schedule:
     - cron: "23 1 * * *"    # every day, 06:53 in India
-  workflow_dispatch:         # "Run workflow" refreshes everything now, the 3D name included
+  workflow_dispatch:         # or press "Run workflow"
   push:
     branches: [main]
     paths: ["studio/**"]
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 45
     env:
       GITHUB_TOKEN: ${{ github.token }}
       GIT_AUTHOR_NAME: github-actions[bot]
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Read LeetCode, GitHub and the project repos
+      - name: Read LeetCode and the project repos
         id: sync
         run: python studio/sync.py
       - name: Run the review model again if it changed
@@ -40,11 +40,11 @@ jobs:
         run: |
           git clone -q --depth 1 https://github.com/harshbadhann2/FAKE-REVIEW-DETECTION-SYSTEM /tmp/reviews
           python -m venv /tmp/ml && /tmp/ml/bin/pip install -q scikit-learn pandas joblib
-          /tmp/ml/bin/python studio/scenes/data/project_reviews.py /tmp/reviews "$SOURCE"
+          /tmp/ml/bin/python studio/data/project_reviews.py /tmp/reviews "$SOURCE"
           python studio/sync.py words
-      - name: Save data and text
+      - name: Save data, SVG panels and numbers
         run: |
-          git add README.md assets data studio
+          git add README.md assets studio
           git diff --cached --quiet && exit 0
           git commit -m "Refresh profile data"
           git pull --rebase --autostash
@@ -53,27 +53,25 @@ jobs:
         with:
           ref: media
           path: media
-      - name: See which scenes changed
+      - name: See which panels changed
         id: plan
         run: |
           S=$(python studio/sync.py plan media)
-          echo "To render: ${S:-nothing}"
-          echo "scenes=$S" >> "$GITHUB_OUTPUT"
-      - name: Render them in Blender
-        if: steps.plan.outputs.scenes != ''
+          echo "To film: ${S:-nothing}"
+          echo "panels=$S" >> "$GITHUB_OUTPUT"
+      - name: Film them in headless Chrome
+        if: steps.plan.outputs.panels != ''
         env:
-          SCENES: ${{ steps.plan.outputs.scenes }}
+          PANELS: ${{ steps.plan.outputs.panels }}
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq libegl1 libgl1 libsm6 libice6 libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 > /dev/null
-          pip install -q bpy==5.3.1 opencv-python-headless pillow
-          studio/scenes/render.sh "$PWD/media" $SCENES
-          python studio/sync.py mark media $SCENES
-      - name: Publish the new renders
-        if: steps.plan.outputs.scenes != ''
+          pip install -q playwright pillow
+          python studio/film/film.py media $PANELS
+          python studio/sync.py mark media $PANELS
+      - name: Publish the new films
+        if: steps.plan.outputs.panels != ''
         working-directory: media
         run: |
-          git checkout -q --orphan fresh       # one commit only, so old videos never pile up
+          git checkout -q --orphan fresh       # one commit only, so old films never pile up
           git add -A
-          git commit -qm "Rendered scenes"
+          git commit -qm "Filmed panels"
           git push -f origin fresh:media

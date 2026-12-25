@@ -1,37 +1,29 @@
 # Studio
 
-Everything on the profile page is drawn by the scripts in this folder.
+Everything on the profile page is drawn by the code in this folder, in the design of [my portfolio](https://portfoliobadhann.vercel.app).
 
-| File | Draws |
+| File | What it does |
 |---|---|
-| `sync.py` | The daily updater: reads LeetCode, GitHub and the project repos, refreshes the text and picks scenes to render again. |
-| `live.py` | The LeetCode chart. |
-| `scenes/engine.py` | The block engine: one mesh of rounded blocks, rewritten each frame, rendered in Blender. |
-| `scenes/hero.py` | The name that turns into 58 weeks of activity (`data/activity.json`). |
-| `scenes/codf.py` | Code → PDF → Word → Markdown. |
-| `scenes/reviews.py` | 300 held-out reviews placed by the shipped model's score (`data/reviews.json`, made by `data/project_reviews.py`). |
-| `scenes/screening.py` | 20 test applicants, my verdict against the AI's. |
-| `scenes/payledger.py` | The 100-request test: 66 pass, 34 refused. |
-| `scenes/keys.py`, `scenes/deck.py` | The tool keyboard and the four link keys. |
-| `scenes/post.py` | Puts the frames on GitHub's dark and light page colours and packs them as WebP. |
+| `film/scenes/*.js` | One file per animated panel. Each is a pure function of time: `draw(x, t)` paints second `t`. |
+| `film/core.js` | Colours, type, easing and the small helpers the scenes share. |
+| `film/film.py` | Steps the clock in headless Chrome and packs the frames as looping WebP, for desktop and phone. |
+| `film/blip/` | Blip's recorded performances, one image per frame. |
+| `svg.py` | The marquee, the skill wheel and the LeetCode year, as SVG with CSS motion. |
+| `sync.py` | Runs daily: reads LeetCode and the project repos, refreshes the numbers, decides which panels to film again. |
+| `data/` | What the panels draw. |
 
-Render everything again (about an hour on two CPU cores, no GPU):
+## Change something
 
-```bash
-pip install bpy opencv-python-headless pillow
-studio/scenes/render.sh
-```
+- **Availability or email:** edit `data/profile.json`. The hero and contact panels are filmed again by themselves.
+- **A skill:** edit `SKILLS` in `svg.py`.
+- **The text on the page:** edit the main README freely. Numbers between `<!--marks-->` are filled in for you, so keep the marks.
+- **List a new project:** give its repo the topic `showcase`.
 
-Try one frame at half size:
+## Look at a frame without filming
 
 ```bash
-K=.5 python studio/scenes/hero.py /tmp/hero 0,60
+pip install playwright pillow
+python studio/film/film.py /tmp/look payledger@0,3.4,6     # seconds 0, 3.4 and 6 as PNG
 ```
 
-Lettering: [Martian Mono](https://github.com/evilmartians/mono), SIL Open Font License 1.1.
-
-## What updates by itself
-
-The `Refresh profile` Action runs daily. Rendered scenes live on the `media` branch.
-Numbers between `<!--marks-->` in the README are filled in by `sync.py`: change the sentences around them freely, and keep the marks.
-Give any public repo the topic `showcase` and it appears under "More to explore".
+Films live on the `media` branch. Type: Syne, Space Grotesk and JetBrains Mono, all under the SIL Open Font License.

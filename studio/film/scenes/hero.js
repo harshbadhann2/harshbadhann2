@@ -1,0 +1,35 @@
+/* Noise resolves into structure, as on the site. The name turns to dust, Blip loses his footing,
+   everything snaps back and he lands on the N. Second 0 is the resolved frame. */
+FILM.hero = { size: { wide: [1280, 760], tall: [390, 600] }, dur: 9.92, fps: 16, blip: ['hero'], make(w, h, tall, D, x, K) {
+  const P = tall ? 20 : 51, T = this.dur, LAND = 8.05, ind = tall ? 0 : w/12*.95, s = tall ? fitSize(x, 'BADHAN', w-P*2) : fitSize(x, 'BADHAN', w-P*2-ind-60), y1 = tall ? 262 : 342, y2 = y1+s*.87, x1 = P-s*.03, x2 = P+ind-s*.03, end = x2+wide(x, 'BADHAN', { f: 'syne', s, w: 800, t: -.045 }), capt = s*.7;
+  const GX = tall ? 6 : 9, GY = tall ? 5 : 5, GZ = tall ? 3 : 5, SP = 62, FOV = 700, CAM = 780, fit = clamp(w/(GX*SP*.85), .5, 1.75), cy = tall ? h*.44 : h*.5, pts = [], edges = [], id = (i, j, k) => (i*GY+j)*GZ+k;
+  for (let i = 0; i < GX; i++) for (let j = 0; j < GY; j++) for (let k = 0; k < GZ; k++) { const n = pts.length, th = hash(n)*TAU, ph = Math.acos(2*hash(n, 1)-1), r = 520+hash(n, 2)*620;
+    pts.push({ l: [(i-(GX-1)/2)*SP, (j-(GY-1)/2)*SP, (k-(GZ-1)/2)*SP], n: [r*sin(ph)*cos(th), r*sin(ph)*sin(th)*.7, r*cos(ph)], ph: hash(n, 3)*TAU, d: hash(n, 4) }); if (i < GX-1) edges.push([n, id(i+1, j, k)]); if (j < GY-1) edges.push([n, id(i, j+1, k)]); if (k < GZ-1) edges.push([n, id(i, j, k+1)]) }
+  const dust = [], G = document.createElement('canvas'), STEP = tall ? 2.5 : 5; G.width = w; G.height = h; { const g = G.getContext('2d', { willReadFrequently: true }); display(g, 'HARSH', x1, y1, s, '#fff'); display(g, 'BADHAN', x2, y2, s, '#fff'); const px = g.getImageData(0, 0, w, h).data; for (let y = 0; y < h; y += STEP) for (let X = 0; X < w; X += STEP) if (px[(round(y)*w+round(X))*4+3] > 120) dust.push([X, y]) }
+  const foot = tall ? end-23 : end-s*.62, size = tall ? 90 : 226, top2 = y2-capt;
+  const phase = t => t < 4.7 ? 0 : t < 5.9 ? inOut(between(t, 4.7, 5.9)) : t < 6.4 ? 1 : 1-outExpo(between(t, 6.4, 8.2));                                    // 0 structure, 1 noise
+  const snap = v => round(v*K)/K; return (x, t) => {
+    const i = floor(t*20), T2 = t < 4.7 || t > 9.3 ? floor(t*16/3)*3/16 : t;
+    x.fillStyle = C.void; x.fillRect(0, 0, w, h); columns(x, w, h, 'rgba(38,38,46,.42)', tall ? 3 : 6);
+    const noise = phase(t), v = 1-noise, ry = -.42+.34*sin(TAU*T2/T), rx = .1*sin(TAU*T2/T*2+.6), cY = cos(ry), sY = sin(ry), cX = cos(rx), sX = sin(rx), S0 = FOV/(CAM+340), S1 = FOV/(CAM-340);
+    for (const p of pts) { const q = clamp(v*1.25-p.d*.25), X = lerp(p.n[0], p.l[0], q), Z = lerp(p.n[2], p.l[2], q), Y = lerp(p.n[1], p.l[1], q)+sin(p.l[0]*.011+TAU*T2/T*2+p.ph)*cos(p.l[2]*.013-TAU*T2/T)*17*q, a = X*cY-Z*sY, z = X*sY+Z*cY, b = Y*cX-z*sX, c = Y*sX+z*cX, sc = FOV/max(24, c+CAM)*fit; p.x = w/2+a*sc; p.y = cy+b*sc; p.k = clamp((sc/fit-S0)/(S1-S0)) }
+    const tier = [new Path2D, new Path2D, new Path2D]; for (const [a, b] of edges) { const A = pts[a], B = pts[b], k = (A.k+B.k)/2, q = tier[k < .34 ? 0 : k < .67 ? 1 : 2]; q.moveTo(A.x, A.y); q.lineTo(B.x, B.y) }
+    x.lineWidth = 1; if (v > .12) [.09, .17, .28].forEach((a, k) => { x.strokeStyle = rgba(C.bone, a*v*v); x.stroke(tier[k]) }); for (const p of pts) { x.fillStyle = rgba(C.bone, .22+p.k*.58); if (v > .5) disc(x, p.x, p.y, .9+p.k*2.1); else { const e = round(1.6+p.k*2.6); x.fillRect(snap(p.x), snap(p.y), e, e) } }
+    /* the name: solid when settled, dust when not, and a wave from where he lands */
+    const wave = t > LAND ? (t-LAND)*1150*(tall ? .45 : 1) : -1, loose = t < 4.7 ? 0 : t < 6.2 ? between(t, 4.7, 5.8) : 1-between(t, 6.6, 7.95);
+    if (!loose && wave < 0 || wave > w*1.25) { display(x, 'HARSH', x1, y1, s, C.bone); display(x, 'BADHAN', x2, y2, s, C.bone) }
+    else { const solid = 1-between(loose, 0, .12); if (solid > 0) { x.save(); x.globalAlpha = wave >= 0 ? 1 : solid; display(x, 'HARSH', x1, y1, s, C.bone); display(x, 'BADHAN', x2, y2, s, C.bone); x.restore() }
+      const g = STEP*.8; if (loose > 0) dust.forEach(([X, Y], n) => { const q = inOut(clamp(loose*1.5-hash(n, 5)*.5)), a = hash(n, 6)*TAU, r = (40+hash(n, 7)*300)*q*(tall ? .5 : 1), dx = cos(a)*r+q*q*(hash(n, 8)-.5)*w*.5, dy = sin(a)*r*.8+q*q*(hash(n, 9)-.5)*h*.7, e = lerp(STEP+.4, g*.62, min(1, q*4)); x.fillStyle = q > .04 && hash(n, 10) > .93 ? '#9DBB35' : q < .15 ? C.bone : q < .6 ? '#BDBAB5' : '#8C8A87'; const E = max(1, round(e*K))/K; x.fillRect(snap(X+dx-E/2), snap(Y+dy-E/2), E, E) });
+      if (wave >= 0) dust.forEach(([X, Y]) => { const d = Math.hypot(X-foot, Y-top2), b = 1-abs(d-wave)/(tall ? 44 : 95); if (b <= 0) return; const k = b*b*(3-2*b); x.fillStyle = C.void; x.fillRect(X-STEP/2-.3, Y-STEP/2-.3, STEP+.6, STEP+.6); x.fillStyle = k > .55 ? C.signal : C.bone; const m = STEP*lerp(1, .62, k), u = k*(tall ? 5 : 11); x.fillRect(X+(X-foot)/max(d, 1)*u-m/2, Y+(Y-top2)/max(d, 1)*u-m/2-k*3, m, m) }) }
+    blip(x, 'hero', i, foot, top2+1, size);
+    display(x, 'HB', P, tall ? 40 : 66, tall ? 17 : 22, C.bone); const hb = wide(x, 'HB', { f: 'syne', s: tall ? 17 : 22, w: 800, t: -.045 }); display(x, '.', P+hb, tall ? 40 : 66, tall ? 17 : 22, C.signal);
+    const m = { f: 'mono', s: tall ? 11.5 : 16 }, on = (t*1.25)%3 < 1.4 || t < .2;
+    if (tall) { label(x, 'Patiala, Punjab — IN', w-P, 39, C.ash, 'right', 9.5); label(x, 'Currently', P, 76, C.ash, 'left', 9.5); x.fillStyle = on ? C.signal : rgba(C.signal, .2); disc(x, P+3, 92, 3); txt(x, D.status, P+13, 96, m) }
+    else { label(x, 'Currently', P, 128); x.fillStyle = on ? C.signal : rgba(C.signal, .2); disc(x, P+4, 151, 4); txt(x, D.status, P+18, 156, m); label(x, 'Based', 494, 128); txt(x, 'Patiala, Punjab — IN', 494, 156, m) }
+    const ts = tall ? 19 : 27, ty = y2+(tall ? 46 : 74); let X = tall ? P : P+ind*2; const say = (a, c) => { const q = txt(x, a, X, ty, { s: ts, c }); X += q; return q };
+    if (tall) { say('I build systems that pull ', '#cbc8c3'); X = P; const y = ty+25, S = (a, c) => { const q = txt(x, a, X, y, { s: ts, c }); X += q; return q }; S('signal', C.signal); S(' out of ', '#cbc8c3'); const q0 = X; const q = S('noise', C.ash); x.fillStyle = 'rgba(138,138,148,.7)'; x.fillRect(q0, y-ts*.28, q, 1.4); S('.', '#cbc8c3') }
+    else { say('I build systems that pull ', '#cbc8c3'); say('signal', C.signal); say(' out of ', '#cbc8c3'); const q0 = X, q = say('noise', C.ash); x.fillStyle = 'rgba(138,138,148,.7)'; x.fillRect(q0, ty-ts*.28, q, 2); say('.', '#cbc8c3'); txt(x, 'Full-Stack / ML', w-P, ty, { f: 'mono', s: 18, a: 'right' }) }
+    const by = h-(tall ? 92 : 104); x.fillStyle = C.seam; x.fillRect(P, by, w-P*2, 1); const L = tall ? ['Computer Science undergraduate at Thapar', 'Institute. Machine learning and product', 'engineering.'] : ['Computer Science undergraduate at Thapar Institute. Machine learning,', 'product engineering, and an unreasonable interest in frame budgets.'];
+    rows(x, L, P, by+(tall ? 26 : 38), tall ? 20 : 27, { s: tall ? 14.5 : 19, c: C.ash }); if (!tall) { label(x, 'Index', w-P, by+32, C.ash, 'right'); txt(x, '04 selected works', w-P, by+62, { ...m, a: 'right' }) }
+  };
+} };
